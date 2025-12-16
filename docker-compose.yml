@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  board-server:
+    build: .
+    container_name: board-server
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DB_PATH=/app/data/board.db
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    networks:
+      - board-network
+
+  board-frontend:
+    build: ./frontend
+    container_name: board-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - board-server
+    restart: unless-stopped
+    networks:
+      - board-network
+
+networks:
+  board-network:
+    driver: bridge
+
